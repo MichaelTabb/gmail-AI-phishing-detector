@@ -74,6 +74,8 @@ def get_message_text(service, msg_id):
 
     malicious_url_results = VirusTotal_scan(malicious_urls)
 
+    email_auth_headers = get_auth_headers(headers)
+
     cleaned_email = clean_email(body)
 
     # Combine the email aspects together
@@ -85,7 +87,8 @@ def get_message_text(service, msg_id):
         "Subject": subject,
         "Body": cleaned_email,
         "Google Safe Search Results": url_list,
-        "VirusTotal Results": malicious_url_results
+        "VirusTotal Results": malicious_url_results,
+        "SPF/DKIM/DMARC Results": email_auth_headers
     }
     
     return email
@@ -117,6 +120,38 @@ def get_urls(email_body):
         url_results.append(url_scan)
 
     return url_results
+
+def get_auth_headers(headers):
+    for header in headers:
+        if header["name"].lower() == "authentication-results":
+            auth_results = header["value"]
+
+    if "spf=pass" in auth_results:
+        spf = "Pass"
+    elif "spf=fail" in auth_results:
+        spf = "Fail"
+    else:
+        spf = "Unknown"
+
+    if "dkim=pass" in auth_results:
+        dkim = "Pass"
+    elif "dkim=fail" in auth_results:
+        dkim = "Fail"
+    else:
+        dkim = "Unknown"
+
+    if "dmarc=pass" in auth_results:
+        dmarc = "Pass"
+    elif "dmarc=fail" in auth_results:
+        dmarc = "Fail"
+    else:
+        dmarc = "Unknown"
+
+    return {
+        "spf: ": spf,
+        "dkim: ": dkim,
+        "dmarc: ": dmarc
+    }
 
 # Get / create the phishing label
 def get_or_create_label(service, label_name):
