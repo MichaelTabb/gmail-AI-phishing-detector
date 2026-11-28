@@ -1,6 +1,6 @@
 from config.gmail.get_gmail import (
     get_gmail_service, get_message_text, get_unread_messages,
-    mark_as_phishing, get_or_create_label, mark_as_read)
+    mark_as_phishing, get_or_create_label)
 from config.telegram_ollama_bot.ollama import (
     get_user_prompt, get_bot_prompt, get_bot_response)
 from config.telegram_ollama_bot.telegram import send_telegram_message
@@ -26,10 +26,8 @@ else:
         userPrompt = get_user_prompt(email)
         botPrompt = get_bot_prompt(userPrompt)
         response_data = get_bot_response(botPrompt)
-        print(response_data)
         # if the decision is Phishing, then it will send a telegram message etc.
         if response_data[0]["decision"] == "Phishing":
             send_telegram_message(response_data[1])
-            mark_as_read(gmail_data[0], msg["id"])
             mark_as_phishing(gmail_data[0], msg["id"], gmail_data[2])
         quit()
