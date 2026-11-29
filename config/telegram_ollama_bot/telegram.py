@@ -1,12 +1,37 @@
+from telegram import InlineKeyboardButton
+from telegram import InlineKeyboardMarkup
+from telegram.ext import Application, CallbackQueryHandler
 from dotenv import load_dotenv
-import requests
 import os
 
 load_dotenv()
 
-# Send a Telegram message if the email is classified as a phishing email
-def send_telegram_message(formatted_data):
-    token = os.getenv("TELEGRAM_BOT_TOKEN")
-    chat_id = os.getenv("TELEGRAM_CHAT_ID")
-    url = f"https://api.telegram.org/bot{token}/sendMessage?chat_id={chat_id}&text={formatted_data}"
-    print(requests.get(url).json()) # this sends the message
+# Store emails waiting for approval
+pending_emails = {}
+
+# Send the telegram message
+async def send_telegram_message(
+        formatted_data,
+        message_id):
+
+    keyboard = [[
+        InlineKeyboardButton(
+            "Move To Phishing",
+            callback_data=f"phish:{message_id}"
+        ),
+        InlineKeyboardButton(
+            "Safe Email",
+            callback_data=f"safe:{message_id}"
+        )
+    ]]
+
+    reply_markup = InlineKeyboardMarkup(
+        keyboard
+    )
+
+    await app.bot.send_message(
+        chat_id=os.getenv("TELEGRAM_CHAT_ID"),
+        text=formatted_data,
+        reply_markup=reply_markup
+    )
+
