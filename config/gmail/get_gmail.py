@@ -124,6 +124,16 @@ def mark_as_phishing(service, msg_id, phishing_label_id):
         id = msg_id,
         body = {
             "addLabelIds": [phishing_label_id],
-            "removelabelIds": ["INBOX", "UNREAD"]
+            "removelabelIds": ["INBOX"]
+        }
+    ).execute()
+
+# Send a phishing email to the label folder and mark it as read
+def mark_as_read(service, msg_id):
+    service.users().messages().modify(
+        userId = "me",
+        id = msg_id,
+        body = {
+            "removelabelIds": ["UNREAD"]
         }
     ).execute()
