@@ -2,6 +2,12 @@
 
 This will be used to give the LLM some external security information about the URLs that are featured within the email that it has been given. This is designed to help with decision making with real data compared to the LLM judging it itself.
 
+# Prerequisites
+
+* Installation of project (found in the README.md)
+
+---
+
 ## 1. Create a VirusTotal Account
 
 Navigate to:

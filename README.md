@@ -2,15 +2,24 @@
 
 An AI-powered phishing detection system that monitors unread Gmail messages, analyzes them using a local Large Language Model (LLM), and sends suspicious emails to Telegram for human review before taking action.
 
-For user guides for files, they are located inside of the guides/ folder
+## **Important User Guides**
+For user guides for files, they are located inside of the guides/ folder. These guides will help with setting up all of the APIs and the necessary software for this project to run. There is a lot of setup but is necessary.
+
+**Important Guides:**
+
+* gmail_API_setup.md
+* Google_Safe_Browsing_setup.md
+* Ollama_install.md
+* Telegram_setup.md
+* VirusTotal_setup.md
 
 ## Features
 
 * Retrieves unread emails from Gmail
 * Uses a local LLM (Ollama) to classify emails
-* Uses external scanning to improve results
+* Uses Google Safe Browsing and VirusTotal URL scanning to improve results
 * Sends analysis results to Telegram is classified as phishing
-* Automatically files confirmed phishing emails
+* Uses Human-in-the-Loop for users to review emails before taking action
 * Runs locally for enhanced privacy
 * Fully configurable through environment variables
 
@@ -66,10 +75,14 @@ Move Email to Folder
 
 ```bash
 git clone https://github.com/MichaelTabb/gmail-AI-phishing-detector.git
-cd gmail-phishing-detector
+cd gmail-AI-phishing-detector
 ```
 
 ### 2. Create a virtual environment
+
+For the program to run correctly, you need to create a virtual environment and run the program through there.
+
+Create the virtual environment:
 
 ```bash
 python -m venv venv
@@ -111,6 +124,14 @@ Never upload the `.env` file to GitHub.
 
 ## Running the Application
 
+There will be 2 files that need to be ran. telegram_listener.py is designed to run 24/7 as the file listens for the user replies from telegram. main.py is designed to be ran every couple of minutes to start reading the unread emails.
+
+telegram_listener.py:
+```bash
+python -m config.telegram_ollama_bot.telegram_listener
+```
+
+main.py:
 ```bash
 python main.py
 ```
@@ -148,7 +169,6 @@ and requests credential verification.
 
 ## Future Improvements
 
-* Human-in-the-loop approving
 * Attachment scanning
 * Email sender reputation analysis
 * Statistics and reporting
