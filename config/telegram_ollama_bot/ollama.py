@@ -18,6 +18,7 @@ def get_user_prompt(email):
     From: [The sender email address]
     Subject: [The subject line of the email]
     Decision: [Either "Phishing" or "Not Phishing]
+    Confidence: [0-100 based on how confident you are about your decision]
     Reasoning: [3-4 sentences on your reasoning about your decision]
 
     For your reasoning, consider factors such as:
@@ -48,9 +49,10 @@ def get_bot_prompt(userPrompt):
                 "from": {"type": "string"},
                 "subject": {"type": "string"},
                 "decision": {"type": "string"},
+                "confidence": {"type": "string"},
                 "reasoning": {"type": "string"},
             },
-        "required": ["from", "subject", "decision", "reasoning"]
+        "required": ["from", "subject", "decision", "confidence", "reasoning"]
         }
     }
     
@@ -66,7 +68,7 @@ def get_bot_response(botPrompt):
     outer = response.json()
     inner = outer["response"]
     clean_data = json.loads(inner)
-    formatted_data = "From: " + clean_data["from"] + "\nSubject: " + clean_data["subject"] + "\n\nDecision: " + clean_data["decision"] + "\n\nReasoning: " + clean_data["reasoning"]
+    formatted_data = f"From: {clean_data["from"]}\nSubject: {clean_data["subject"]}\n\nDecision: {clean_data["decision"]}\nConfidence: {clean_data["confidence"]}\n\nReasoning: {clean_data["reasoning"]}"
     print(formatted_data)
 
     return clean_data, formatted_data
