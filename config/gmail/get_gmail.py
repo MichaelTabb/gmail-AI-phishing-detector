@@ -124,7 +124,7 @@ def mark_as_phishing(service, msg_id, phishing_label_id):
         id = msg_id,
         body = {
             "addLabelIds": [phishing_label_id],
-            "removelabelIds": ["INBOX"]
+            "removeLabelIds": ["INBOX"]
         }
     ).execute()
 
@@ -134,6 +134,6 @@ def mark_as_read(service, msg_id):
         userId = "me",
         id = msg_id,
         body = {
-            "removelabelIds": ["UNREAD"]
+            "removeLabelIds": ["UNREAD"]
         }
     ).execute()
