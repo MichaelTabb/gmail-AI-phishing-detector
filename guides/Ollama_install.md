@@ -2,6 +2,12 @@
 
 This is a step-by-step guide on how to install Ollama and an AI model required for this project.
 
+# Prerequisites
+
+* Installation of project (found in the README.md)
+
+---
+
 ## 1. Update System
 
 Before installing any software, update your OS / system

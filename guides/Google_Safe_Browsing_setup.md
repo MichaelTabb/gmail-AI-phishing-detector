@@ -2,9 +2,12 @@
 
 This will be used to give the LLM some external security information about the URLs that are featured within the email that it has been given. This is designed to help with decision making with real data compared to the LLM judging it itself.
 
-## Prerequisites
+# Prerequisites
 
-* Gmail API Configured
+* Installation of project (found in the README.md)
+* Gmail API Configured (Gmail_API_setup.md)
+
+---
 
 ## 1. Open Google Cloud Console
 

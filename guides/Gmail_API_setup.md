@@ -2,6 +2,10 @@
 
 To give your AI model access to your gmail, you need to create a google cloud project, enable and configure the gmail API.
 
+# Prerequisites
+
+* Installation of project (found in the README.md)
+
 ## 1. Create Google Cloud Project
 
 Before configuring the gmail API, you first need to create a Google Cloud Project.
