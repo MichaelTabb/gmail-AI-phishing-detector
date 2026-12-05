@@ -1,6 +1,6 @@
 import json
 
-PENDING_FILE = "config/pending_approvals.json"
+PENDING_FILE = "config/json/pending_approvals.json"
 
 def load_pending():
     try:
