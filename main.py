@@ -5,6 +5,7 @@ from config.telegram_ollama_bot.ollama import (
     get_user_prompt, get_bot_prompt, get_bot_response)
 from config.telegram_ollama_bot.telegram_notifications import send_telegram_message
 from config.telegram_ollama_bot.pending_approvals import add_pending
+from config.gmail.email_storage import add_email, load_file
 import asyncio
 
 # Used to get gmail service, messages and labels
@@ -23,20 +24,42 @@ if not gmail_data[1]: # If there are no unread emails
 else:
     # Loop through each email
     for msg in gmail_data[1]:
-        # Gather data and send to LLM
-        email = get_message_text(gmail_data[0], msg["id"])
-        userPrompt = get_user_prompt(email)
-        botPrompt = get_bot_prompt(userPrompt)
-        response_data = get_bot_response(botPrompt)
-        # If the LLM's confidence is >= 90, automatically mark as phising / safe
-        if int(response_data[0]["confidence"]) >= 90:
-            # If the decision is phishing, then move the message
-            if response_data[0]["decision"] == "Phishing":
+        # Load the email storage JSON file
+        email_storage = set(load_file())
+
+        # If the email has already been stored
+        if msg["id"] in email_storage:
+        # If the decision is phishing, then move the message
+            if email_storage[msg["id"]]["decision"] == "Phishing":
                 mark_as_phishing(gmail_data[0], msg["id"], gmail_data[2])
                 mark_as_read(gmail_data[0], msg["id"])
-        # if the confidence is below 90, send a telegram message to the user
+
+        # If the email has not been saved
         else:
-            # Add it to the pending list of emails to be checked
-            add_pending(msg["id"], email["Subject"], email["From"])
-            # Send the message to telegram
-            asyncio.run(send_telegram_message(response_data[1], msg["id"]))
+            # Gather data and send to LLM
+            email = get_message_text(gmail_data[0], msg["id"])
+            userPrompt = get_user_prompt(email)
+            botPrompt = get_bot_prompt(userPrompt)
+            response_data = get_bot_response(botPrompt)
+            # Add the email to the JSON storage file
+            add_email(
+                msg["id"],
+                email["From"],
+                email["Subject"],
+                response_data[0]["confidence"],
+                response_data[0]["decision"]
+            )
+
+            # If the LLM's confidence is >= 90, automatically mark as phising / safe
+            if int(response_data[0]["confidence"]) >= 90:
+                # If the decision is phishing, then move the message
+                if response_data[0]["decision"] == "Phishing":
+                    mark_as_phishing(gmail_data[0], msg["id"], gmail_data[2])
+                    mark_as_read(gmail_data[0], msg["id"])
+
+            # if the confidence is below 90, send a telegram message to the user
+            else:
+                # Add it to the pending list of emails to be checked
+                add_pending(msg["id"], email["Subject"], email["From"])
+                # Send the message to telegram
+                asyncio.run(send_telegram_message(response_data[1], msg["id"]))

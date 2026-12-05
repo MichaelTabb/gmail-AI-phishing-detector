@@ -18,6 +18,7 @@ For user guides for files, they are located inside of the guides/ folder. These 
 * Retrieves unread emails from Gmail
 * Uses a local LLM (Ollama) to classify emails
 * Uses Google Safe Browsing and VirusTotal URL scanning to improve results
+* Stores process emails into JSON so they aren't processed again
 * Sends analysis results to Telegram is classified as phishing
 * Uses Human-in-the-Loop for users to review emails before taking action
 * Runs locally for enhanced privacy
@@ -172,7 +173,6 @@ and requests credential verification.
 * Attachment scanning
 * Email sender reputation analysis
 * Statistics and reporting
-* Machine learning feedback loop
 
 ## License
 
