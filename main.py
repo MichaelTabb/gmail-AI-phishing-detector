@@ -5,6 +5,7 @@ from config.telegram_ollama_bot.ollama import (
     get_user_prompt, get_bot_prompt, get_bot_response)
 from config.telegram_ollama_bot.telegram_notifications import send_telegram_message
 from config.telegram_ollama_bot.pending_approvals import add_pending
+from config.gmail.email_storage import add_email
 import asyncio
 
 # Used to get gmail service, messages and labels
@@ -28,6 +29,15 @@ else:
         userPrompt = get_user_prompt(email)
         botPrompt = get_bot_prompt(userPrompt)
         response_data = get_bot_response(botPrompt)
+        # Add the email to the JSON storage file
+        add_email(
+            msg["id"],
+            email["From"],
+            email["Subject"],
+            response_data[0]["confidence"],
+            response_data[0]["decision"]
+        )
+        
         # If the LLM's confidence is >= 90, automatically mark as phising / safe
         if int(response_data[0]["confidence"]) >= 90:
             # If the decision is phishing, then move the message
