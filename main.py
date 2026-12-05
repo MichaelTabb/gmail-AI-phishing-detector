@@ -25,10 +25,10 @@ else:
     # Loop through each email
     for msg in gmail_data[1]:
         # Load the email storage JSON file
-        email_storage = load_file()
+        email_storage = set(load_file())
 
         # If the email has already been stored
-        if email_storage[msg["id"]]:
+        if msg["id"] in email_storage:
         # If the decision is phishing, then move the message
             if email_storage[msg["id"]]["decision"] == "Phishing":
                 mark_as_phishing(gmail_data[0], msg["id"], gmail_data[2])
