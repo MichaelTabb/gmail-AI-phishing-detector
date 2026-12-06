@@ -116,12 +116,14 @@ async def stats_command(update, context):
 
 app = Application.builder().token(TOKEN).build()
 
+# Handler for the button presses
 app.add_handler(
     CallbackQueryHandler(
         button_handler
     )
 )
 
+# Handler for the help command
 app.add_handler(
     CommandHandler(
         "help",
@@ -129,17 +131,19 @@ app.add_handler(
     )
 )
 
+# Handler for the pending command
 app.add_handler(
     CommandHandler(
         "pending",
-        help_command
+        pending_command
     )
 )
 
+# Handler for the stats command
 app.add_handler(
     CommandHandler(
         "stats",
-        help_command
+        stats_command
     )
 )
 
