@@ -1,4 +1,5 @@
 from telegram.ext import Application, CallbackQueryHandler, CommandHandler
+from telegram.constants import ParseMode
 from dotenv import load_dotenv
 from config.gmail.get_gmail import (
     get_gmail_service, get_or_create_label, mark_as_phishing,
@@ -53,8 +54,11 @@ async def button_handler(update, context):
 # Command to show the user what commands they can use
 async def help_command(update, context):
     await update.message.reply_text(
-        "/pending - Show pending approvals\n"
-        "/stats - Show statistics"
+        "*Here is a list of commands:*\n\n"
+        "/pending - Show the current pending approvals\n"
+        "/stats - Show the email scanning statistics"
+        "/latest - Show the latest scanned email",
+        parse_mode = ParseMode.MARKDOWN
     )
 
 # Command to show the user the pending approvals
@@ -72,7 +76,7 @@ async def pending_command(update, context):
         return
 
     # If there are pending emails
-    message = (f"Pending Approvals: {count}\n\n")
+    message = (f"*Pending Approvals*: {count}\n\n")
 
     for email in pending.items():
         message += (
@@ -81,7 +85,8 @@ async def pending_command(update, context):
         )
 
     await update.message.reply_text(
-        message
+        message,
+        parse_mode = ParseMode.MARKDOWN
     )
 
 # Command to show the user the overall stats
@@ -105,13 +110,30 @@ async def stats_command(update, context):
     average_confidence = 0
 
     if total > 0:
-        average_confidence = round(confidence_total / total, 2)
+        average_confidence = int(round(confidence_total / total, 2))
 
     await update.message.reply_text(
-        f"Emails Scanned: {total}\n\n"
+        "*Email Statistics:*\n\n"
+        f"Emails Scanned: {total}\n"
         f"Phishing: {phishing}\n"
-        f"Safe: {safe}\n\n"
-        f"Average Confidence: {average_confidence}%"
+        f"Safe: {safe}\n"
+        f"Average Confidence: {average_confidence}%",
+        parse_mode = ParseMode.MARKDOWN
+    )
+
+# Command to show the user the latest 
+async def latest_command(update, context):
+    # Load the email_storage.json file
+    file = load_file()
+    latest = list(file.values())[-1]
+
+    await update.message.reply_text(
+        f"*Latest Analysis*\n\n"
+        f"Sender: {latest['sender']}\n"
+        f"Subject: {latest['subject']}\n"
+        f"Decision: {latest['decision']}\n"
+        f"Confidence: {latest['confidence']}%",
+        parse_mode = ParseMode.MARKDOWN
     )
 
 app = Application.builder().token(TOKEN).build()
@@ -143,6 +165,14 @@ app.add_handler(
 app.add_handler(
     CommandHandler(
         "stats",
+        stats_command
+    )
+)
+
+# Handler for the stats command
+app.add_handler(
+    CommandHandler(
+        "latest",
         stats_command
     )
 )
