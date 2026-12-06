@@ -56,7 +56,7 @@ async def help_command(update, context):
     await update.message.reply_text(
         "*Here is a list of commands:*\n\n"
         "/pending - Show the current pending approvals\n"
-        "/stats - Show the email scanning statistics"
+        "/stats - Show the email scanning statistics\n"
         "/latest - Show the latest scanned email",
         parse_mode = ParseMode.MARKDOWN
     )
@@ -129,8 +129,8 @@ async def latest_command(update, context):
 
     await update.message.reply_text(
         f"*Latest Analysis*\n\n"
-        f"Sender: {latest['sender']}\n"
-        f"Subject: {latest['subject']}\n"
+        f"Sender: {latest['sender']}\n\n"
+        f"Subject: {latest['subject']}\n\n"
         f"Decision: {latest['decision']}\n"
         f"Confidence: {latest['confidence']}%",
         parse_mode = ParseMode.MARKDOWN
@@ -173,7 +173,7 @@ app.add_handler(
 app.add_handler(
     CommandHandler(
         "latest",
-        stats_command
+        latest_command
     )
 )
 

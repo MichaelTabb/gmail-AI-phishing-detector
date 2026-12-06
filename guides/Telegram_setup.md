@@ -75,21 +75,6 @@ TELEGRAM_BOT_TOKEN = ""
 
 Open the link provided by BotFather or search for your bot.
 
-Press:
-
-```text
-START
-```
-
-or send:
-
-```text
-/Start
-```
-
-This step is required so Telegram can send messages to your account.
-
----
 
 # 5. Get Your Chat ID
 
@@ -112,74 +97,21 @@ to get your chat information, including your chat ID. Add this ID to your .env f
 ```env
 TELEGRAM_CHAT_ID = ""
 ```
+---
 
-# 6. Send a Test Message
+# 6. Telegram Commands
 
-Send any message to your bot.
-
-Example:
+When the **telegram_listener.py** file is running, you are able to use commands to get extra information. To get a list of commands that you can use the command:
 
 ```text
-hello
+/help
 ```
 
-Then refresh the URL from Step 5.
+to get the list of usable commands. 
 
 ---
 
-# 7. Find Your Chat ID
-
-Look for:
-
-```json
-"chat":{
-    "id":123456789,
-```
-
-Example:
-
-```json
-{
-    "chat": {
-        "id": 123456789
-    }
-}
-```
-
-Your Chat ID is:
-
-```text
-123456789
-```
-
-Copy and save it.
-
----
-
-## 8. Test Telegram Notifications
-
-Run the application.
-
-When the system detects a phishing email it should send a message through Telegram.
-
-Example:
-
-```text
-⚠️ Potential Phishing Email
-
-From: test@example.com
-
-Subject: Verify Your Account
-
-Decision: Phishing Email
-
-Reasoning:
-Suspicious URL detected.
-```
-
----
-
-# 9. Human-in-the-Loop Approval
+# 7. Human-in-the-Loop Approval
 
 When a phishing email is detected the bot sends a Telegram notification containing approval buttons:
 
