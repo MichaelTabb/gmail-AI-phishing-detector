@@ -25,7 +25,7 @@ else:
     # Loop through each email
     for msg in gmail_data[1]:
         # Load the email storage JSON file
-        email_storage = set(load_file())
+        email_storage = load_file()
 
         # If the email has already been stored
         if msg["id"] in email_storage:
