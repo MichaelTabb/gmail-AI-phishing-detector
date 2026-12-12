@@ -176,7 +176,7 @@ and requests credential verification.
 
 ## License
 
-This project is for educational and personal use.
+This project is licensed under the MIT License. See the LICENSE file for details.
 
 ## Author
 
