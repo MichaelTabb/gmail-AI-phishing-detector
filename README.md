@@ -181,3 +181,10 @@ This project is licensed under the MIT License. See the LICENSE file for details
 ## Author
 
 Michael Tabbinor
+
+## Contributions
+
+This project is maintained for personal use and learning purposes.
+
+While users are welcome to fork and use the code for personal use, pull requests and code contributions are not currently being accepted. However, users can create issues for improvements to the code. Rules around contributions may change in the future.
+
